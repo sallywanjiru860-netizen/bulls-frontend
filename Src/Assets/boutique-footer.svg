@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" fill="none">
+  <defs>
+    <linearGradient id="footer" x1="0" y1="0" x2="1600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#191714"/>
+      <stop offset="1" stop-color="#30271C"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#footer)" d="M0 0h1600v600H0z"/>
+  <circle cx="1340" cy="130" r="340" stroke="#D1A15B" stroke-opacity=".16" stroke-width="2"/>
+  <circle cx="1340" cy="130" r="275" stroke="#D1A15B" stroke-opacity=".11" stroke-width="2"/>
+  <path d="M850 600V325c0-196 142-355 317-355s317 159 317 355v275" stroke="#C8A56E" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M934 600V354c0-144 104-261 233-261s233 117 233 261v246" stroke="#C8A56E" stroke-opacity=".12" stroke-width="2"/>
+  <path d="M1103 460c-42-81-32-150 27-209m-16 153c60-50 117-53 171-12m-189-50c-63-51-77-105-42-162m89 171c-5-77 26-130 93-161" stroke="#B5A071" stroke-opacity=".18" stroke-linecap="round" stroke-width="5"/>
+  <path d="M1113 466c-32-63-32-111-1-148 39 50 39 99 1 148Zm71-74c45-58 90-73 135-42-30 60-75 74-135 42Zm-178-115c-61-7-97-37-107-93 60-1 95 30 107 93Z" fill="#A68C64" fill-opacity=".09"/>
+  <path d="M119 505h410" stroke="#C8A56E" stroke-opacity=".16" stroke-width="1"/>
+  <circle cx="529" cy="505" r="3" fill="#D9B477" fill-opacity=".55"/>
+</svg>
