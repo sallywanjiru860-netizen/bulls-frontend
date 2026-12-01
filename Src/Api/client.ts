@@ -38,7 +38,18 @@ export async function apiRequest<T>(path: string, options: ApiOptions = {}): Pro
     );
   }
 
-  const payload: unknown = await response.json().catch(() => null);
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    if (response.ok) {
+      throw new ApiError(
+        "The shop service returned an invalid response. Set VITE_API_BASE_URL to your Render backend's public origin in the frontend host, then rebuild and redeploy.",
+        response.status,
+      );
+    }
+    payload = null;
+  }
   if (!response.ok) {
     const errorPayload =
       payload && typeof payload === "object" && "error" in payload
@@ -48,6 +59,12 @@ export async function apiRequest<T>(path: string, options: ApiOptions = {}): Pro
       errorPayload?.message ?? `Request failed with status ${response.status}.`,
       response.status,
       errorPayload?.code,
+    );
+  }
+  if (payload === null) {
+    throw new ApiError(
+      "The shop service returned an empty response. Verify that VITE_API_BASE_URL points to your Render backend.",
+      response.status,
     );
   }
   return payload as T;

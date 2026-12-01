@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Run the API from `backend` in a separate terminal with `npm run dev`. During development, Vite proxies `/api` requests to `http://localhost:4000`. In production, set `VITE_API_BASE_URL` to the backend origin when the API is hosted separately; otherwise the frontend uses its own origin.
+The storefront runs at `http://localhost:3000`. Run the API from `backend` in a separate terminal with `npm run dev`; it listens on port `5000` locally, and Vite proxies `/api` requests to it. In production, set `VITE_API_BASE_URL` to your Render service's public origin in the frontend host's build environment. Set `FRONTEND_ORIGINS` on Render to include your hosted frontend's exact origin.
 
 ## What is connected
 
