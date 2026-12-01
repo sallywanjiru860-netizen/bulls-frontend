@@ -86,15 +86,19 @@ export function HomeHero({ featuredProduct }: { featuredProduct?: Product }) {
         alt=""
         aria-hidden="true"
         fetchPriority="high"
+        decoding="async"
       />
-      <img
-        className={`absolute inset-0 z-[1] h-full w-full object-cover object-[center_43%] transition-opacity duration-[2500ms] ease-in-out motion-reduce:transition-none ${
-          slide.transitioning ? "opacity-100" : "opacity-0"
-        }`}
-        src={backgroundImages[slide.incomingIndex ?? activeIndex]}
-        alt=""
-        aria-hidden="true"
-      />
+      {slide.incomingIndex !== null && (
+        <img
+          className={`absolute inset-0 z-[1] h-full w-full object-cover object-[center_43%] transition-opacity duration-[2500ms] ease-in-out motion-reduce:transition-none ${
+            slide.transitioning ? "opacity-100" : "opacity-0"
+          }`}
+          src={backgroundImages[slide.incomingIndex]}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+        />
+      )}
       <div className="relative z-[1] mx-auto grid min-h-[620px] max-w-[1440px] grid-cols-[minmax(0,1.1fr)_minmax(250px,.75fr)] items-center gap-8 px-[clamp(24px,8vw,128px)] py-[70px] max-[1020px]:min-h-[570px] max-[1020px]:grid-cols-[minmax(0,1fr)_minmax(230px,.75fr)] max-[1020px]:gap-5 max-[1020px]:px-[clamp(28px,5vw,62px)] max-[760px]:min-h-0 max-[760px]:grid-cols-1 max-[760px]:gap-8 max-[760px]:px-6 max-[760px]:pb-9 max-[760px]:pt-[78px]">
         <div className="max-w-[620px]">
           <span className="mb-[21px] inline-flex items-center gap-[10px] text-[10px] font-bold uppercase tracking-[.18em] text-[#f0b64d] max-[760px]:mb-[15px]">
