@@ -1,1 +1,0 @@
-import{j as i}from"./index-BedVdRZH.js";import{V as r}from"./VisitOnlyInfoPage-DSMutZ7I.js";import"./InfoPageFrame-CUX1MeKJ.js";import"./ContentPageSections-CgllVTbZ.js";import"./VisitShopPanel-BEwUTNud.js";import"./phone-B3KxjTWs.js";function s(){return i.jsx(r,{kind:"visit"})}export{s as DeliveryReturnsPage};
