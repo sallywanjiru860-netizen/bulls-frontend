@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ChevronDown, Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useStorefront } from "../../Context/StorefrontContext";
+import { resolveMediaUrl } from "../../Api/storefront";
 
 const sortOptions = [
   { value: "newest", label: "Newest first" },
@@ -35,6 +36,7 @@ export function CollectionExperience({
 }) {
   const { data } = useStorefront();
   const content = data?.siteContent.home;
+  const shopHeroImage = data?.siteContent.images.shopHero;
   const [searchParams, setSearchParams] = useSearchParams();
   const search = searchParams.get("search") ?? "";
   const category = searchParams.get("category") ?? "";
@@ -95,6 +97,20 @@ export function CollectionExperience({
   return (
     <>
       <section className="relative isolate w-full overflow-hidden border-b border-line bg-[linear-gradient(125deg,#fffdfa_0%,#f8f5f0_66%,#f8ebd3_150%)]">
+        {shopHeroImage && (
+          <>
+            <img
+              src={resolveMediaUrl(shopHeroImage)}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#fffdfa]/95 via-[#fffdfa]/85 to-[#f8ebd3]/70"
+            />
+          </>
+        )}
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 -z-10 size-[420px] rounded-full border border-gold/20 bg-[radial-gradient(circle_at_35%_35%,#fffdfa_0%,#f8ebd3_60%,transparent_72%)] max-[760px]:size-[250px]" />
         <div aria-hidden="true" className="pointer-events-none absolute bottom-[-135px] right-[22%] -z-10 size-[230px] rounded-full border border-gold/15 max-[760px]:hidden" />
         <div className="relative mx-auto w-[min(1200px,_calc(100%_-_64px))] py-9 max-[1020px]:w-[min(100%_-_44px,_920px)] max-[760px]:w-[calc(100%_-_32px)] max-[390px]:w-[calc(100%_-_24px)] max-[760px]:py-6">

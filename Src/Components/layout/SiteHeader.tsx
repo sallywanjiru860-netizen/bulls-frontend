@@ -12,7 +12,7 @@ const navLinkClass =
   "inline-flex items-center gap-[3px] text-[11px] font-semibold text-[#403a34] transition-colors hover:text-[#ab7626] max-[1020px]:text-[10px] max-[760px]:min-h-[38px] max-[760px]:border-b max-[760px]:border-[#f2eee8] max-[760px]:text-xs";
 const activeNavLinkClass = `${navLinkClass} [&.active]:text-[#ab7626]`;
 
-export function BrandMark() {
+export function BrandMark({ light = false }: { light?: boolean }) {
   const { data } = useStorefront();
   const content = data?.siteContent;
 
@@ -30,10 +30,10 @@ export function BrandMark() {
         }}
       />
       <span className="flex flex-col leading-[1.1]">
-        <strong style={{ color: content?.branding.primaryColor }} className="font-serif text-xl font-bold tracking-[-.04em] max-[1020px]:text-[17px] max-[760px]:text-base">
+        <strong style={{ color: light ? "#fff" : content?.branding.primaryColor }} className="font-serif text-xl font-bold tracking-[-.04em] max-[1020px]:text-[17px] max-[760px]:text-base">
           {data?.storefront.name || "Boutique"}
         </strong>
-        <small style={{ color: content?.branding.primaryColor }} className="mt-1 text-[9px] tracking-[.04em] opacity-70 max-[760px]:text-[8px] max-[390px]:hidden">
+        <small style={{ color: light ? "#aaa197" : content?.branding.primaryColor }} className="mt-1 text-[9px] tracking-[.04em] opacity-70 max-[760px]:text-[8px] max-[390px]:hidden">
           {content?.branding.tagline || "Shop Smart. Live Elegant."}
         </small>
       </span>

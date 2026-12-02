@@ -34,6 +34,7 @@ export interface SiteContent {
   images: {
     hero: string;
     heroImages?: string[];
+    shopHero?: string;
     story: string;
     footer: string;
     footerImages?: string[];
