@@ -107,11 +107,13 @@ export function CollectionExperience({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#fffdfa]/95 via-[#fffdfa]/85 to-[#f8ebd3]/70"
+              className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#fffdfa]/75 via-[#fffdfa]/35 to-[#f8ebd3]/10"
             />
           </>
         )}
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 -z-10 size-[420px] rounded-full border border-gold/20 bg-[radial-gradient(circle_at_35%_35%,#fffdfa_0%,#f8ebd3_60%,transparent_72%)] max-[760px]:size-[250px]" />
+        {!shopHeroImage && (
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 -z-10 size-[420px] rounded-full border border-gold/20 bg-[radial-gradient(circle_at_35%_35%,#fffdfa_0%,#f8ebd3_60%,transparent_72%)] max-[760px]:size-[250px]" />
+        )}
         <div aria-hidden="true" className="pointer-events-none absolute bottom-[-135px] right-[22%] -z-10 size-[230px] rounded-full border border-gold/15 max-[760px]:hidden" />
         <div className="relative mx-auto w-[min(1200px,_calc(100%_-_64px))] py-9 max-[1020px]:w-[min(100%_-_44px,_920px)] max-[760px]:w-[calc(100%_-_32px)] max-[390px]:w-[calc(100%_-_24px)] max-[760px]:py-6">
           <nav className="mb-7 flex items-center gap-2 text-[11px] text-muted max-[760px]:mb-5" aria-label="Breadcrumb">
