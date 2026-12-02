@@ -1,0 +1,1 @@
+import{j as o}from"./index-BedVdRZH.js";import{V as r}from"./VisitOnlyInfoPage-DSMutZ7I.js";import"./InfoPageFrame-CUX1MeKJ.js";import"./ContentPageSections-CgllVTbZ.js";import"./VisitShopPanel-BEwUTNud.js";import"./phone-B3KxjTWs.js";function s(){return o.jsx(r,{kind:"faq"})}export{s as FaqPage};

@@ -92,11 +92,11 @@ export function SiteFooter() {
       <div className="relative z-[1] container grid grid-cols-[1.1fr_.7fr_.9fr_1.15fr_1.4fr] gap-[30px] py-[49px] pb-[43px] max-[1020px]:gap-[22px] max-[760px]:grid-cols-2 max-[760px]:gap-x-[18px] max-[760px]:gap-y-6 max-[760px]:py-[36px] max-[760px]:pb-[30px] [width:min(1200px,_calc(100%_-_64px))] [margin-inline:auto] max-[1020px]:[width:min(100%_-_44px,_920px)] max-[760px]:[width:calc(100%_-_32px)] max-[390px]:[width:calc(100%_-_24px)]">
         <div className="col-span-1 max-w-[240px] max-[760px]:col-span-full max-[760px]:max-w-[330px] [&_a]:text-white [&_small]:text-[#aaa197]">
           <BrandMark />
-          <p className="mb-0 mt-[14px] text-[11px] leading-[1.65] text-[#aaa39a]">
-            {VISIT_ONLY_MODE
-              ? "Browse the collection online, then visit the boutique to view and purchase pieces in person."
-              : content?.footer.aboutText || store?.description || "A considered collection for the way you live."}
-          </p>
+          {!VISIT_ONLY_MODE && (
+            <p className="mb-0 mt-[14px] text-[11px] leading-[1.65] text-[#aaa39a]">
+              {content?.footer.aboutText || store?.description || "A considered collection for the way you live."}
+            </p>
+          )}
         </div>
         <div className="flex flex-col items-start gap-2 [&_h3]:mb-1 [&_h3]:mt-[2px] [&_h3]:text-xs [&_h3]:text-[#f8f4ed] [&_a]:text-[10px] [&_a]:leading-[1.45] [&_a]:text-[#bdb5ab] [&_a:hover]:text-gold-bright">
           <h3 className="font-semibold">{content?.footer.exploreTitle || "Explore"}</h3>

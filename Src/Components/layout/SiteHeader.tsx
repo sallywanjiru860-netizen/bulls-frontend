@@ -19,7 +19,7 @@ export function BrandMark() {
   return (
     <Link to="/" className="inline-flex shrink-0 items-center gap-[9px] text-ink" aria-label="Go to home">
       <img
-        className="h-[42px] w-[42px] max-[1020px]:h-[37px] max-[1020px]:w-[37px] max-[760px]:h-[34px] max-[760px]:w-[34px]"
+        className="h-14 w-14 rounded-xl object-contain max-[1020px]:h-12 max-[1020px]:w-12 max-[760px]:h-10 max-[760px]:w-10"
         src={content?.branding.logoUrl ? resolveMediaUrl(content.branding.logoUrl) : boutiqueMark}
         alt={content?.branding.logoUrl ? `${data?.storefront.name || "Boutique"} logo` : ""}
         aria-hidden={!content?.branding.logoUrl}
