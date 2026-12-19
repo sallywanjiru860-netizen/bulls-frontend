@@ -4,14 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#171411" />
+    <script>
+      (() => {
+        try {
+          const preference = localStorage.getItem("boutique-theme") || "system";
+          const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = preference === "oled"
+            ? "oled"
+            : preference === "dark"
+              ? "dark"
+              : preference === "light"
+                ? "light"
+                : systemDark ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme === "light" ? "light" : "dark";
+          document.querySelector('meta[name="theme-color"]')?.setAttribute(
+            "content",
+            theme === "oled" ? "#000000" : theme === "dark" ? "#171715" : "#fffdfa",
+          );
+        } catch {}
+      })();
+    </script>
     <link rel="preconnect" href="https://bulls-backend-af0m.onrender.com" crossorigin />
     <meta
       name="description"
       content="Discover carefully selected fashion, accessories, and everyday style at your local boutique."
     />
     <title>Boutique — Shop Smart. Live Elegant.</title>
-    <script type="module" crossorigin src="/assets/index-8tiExUGn.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-1s078HW_.css">
+    <script type="module" crossorigin src="/assets/index-B8Qj7IWl.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-iqf57jpX.css">
   </head>
   <body>
     <div id="root"></div>

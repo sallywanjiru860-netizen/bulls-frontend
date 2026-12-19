@@ -36,7 +36,7 @@ export function ProductDetails({ product: selectedProduct, quantity, setQuantity
           </div>
           <div className="grid grid-cols-[1fr_.82fr] gap-[clamp(32px,7vw,90px)] pb-[75px] max-[760px]:grid-cols-1 max-[760px]:gap-[18px] max-[760px]:pb-[42px]">
             <div>
-              <div className="image-blank min-h-[430px] overflow-hidden rounded-[13px] max-[760px]:max-h-[390px] max-[760px]:min-h-[280px] [background:#f2efeb] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover]">
+              <div className="image-blank min-h-[430px] overflow-hidden rounded-[13px] max-[760px]:max-h-[390px] max-[760px]:min-h-[280px] [background:var(--surface-subtle)] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[object-fit:cover]">
                 {image && <img className="h-full max-h-[620px] w-full object-cover" src={resolveMediaUrl(image)} alt={selectedProduct.name} />}
               </div>
               {images.length > 1 && (
@@ -60,9 +60,9 @@ export function ProductDetails({ product: selectedProduct, quantity, setQuantity
             </div>
             <div className="self-center py-5 max-[760px]:pt-0">
               <span className="eyebrow [color:#a77728] [font-size:10px] [font-weight:700] [letter-spacing:.16em] [line-height:1.5]">{selectedProduct.category}</span>
-              <h1 className="mb-[13px] mt-[9px] font-serif text-[clamp(35px,4vw,48px)] font-semibold leading-[1.05] tracking-[-.045em] max-[760px]:text-[38px]">
+              <h2 className="mb-[13px] mt-[9px] font-serif text-[clamp(35px,4vw,48px)] font-semibold leading-[1.05] tracking-[-.045em] max-[760px]:text-[38px]">
                 {selectedProduct.name}
-              </h1>
+              </h2>
               <div className="mb-5 flex items-center gap-3">
                 <strong className="text-xl text-[#32271b]">{formatKes(selectedProduct.priceKes)}</strong>
                 {selectedProduct.compareAtPriceKes && selectedProduct.compareAtPriceKes > selectedProduct.priceKes && (

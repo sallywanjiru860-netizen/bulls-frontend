@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { MapPin, Menu, Search, ShoppingBag, Truck, X } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Check, Laptop, MapPin, Menu, Monitor, Moon, Search, ShoppingBag, Sun, Truck, X } from "lucide-react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import boutiqueMark from "../../Assets/boutique-mark.svg";
 import { useCart } from "../../Context/CartContext";
@@ -7,9 +7,10 @@ import { useStorefront } from "../../Context/StorefrontContext";
 import { resolveMediaUrl } from "../../Api/storefront";
 import { formatKes } from "../../Utils/formatKes";
 import { VISIT_ONLY_MODE } from "../../Utils/storefrontMode";
+import { useTheme, type ThemePreference } from "../../Context/ThemeContext";
 
 const navLinkClass =
-  "inline-flex items-center gap-[3px] text-[11px] font-semibold text-[#403a34] transition-colors hover:text-[#ab7626] max-[1020px]:text-[10px] max-[760px]:min-h-[38px] max-[760px]:border-b max-[760px]:border-[#f2eee8] max-[760px]:text-xs";
+  "main-nav-link inline-flex items-center gap-[3px] text-[11px] font-semibold text-[var(--text-primary)] transition-colors hover:text-[#ab7626] max-[1020px]:text-[10px] max-[760px]:min-h-[44px] max-[760px]:border-b max-[760px]:border-[var(--border)] max-[760px]:text-xs";
 const activeNavLinkClass = `${navLinkClass} [&.active]:text-[#ab7626]`;
 
 export function BrandMark({ light = false }: { light?: boolean }) {
@@ -30,10 +31,16 @@ export function BrandMark({ light = false }: { light?: boolean }) {
         }}
       />
       <span className="flex flex-col leading-[1.1]">
-        <strong style={{ color: light ? "#fff" : content?.branding.primaryColor }} className="font-serif text-xl font-bold tracking-[-.04em] max-[1020px]:text-[17px] max-[760px]:text-base">
+        <strong
+          style={light ? { color: "#fff" } : content?.branding.primaryColor ? { color: content.branding.primaryColor } : undefined}
+          className="brand-name font-serif text-xl font-bold tracking-[-.04em] max-[1020px]:text-[17px] max-[760px]:text-base"
+        >
           {data?.storefront.name || "Boutique"}
         </strong>
-        <small style={{ color: light ? "#aaa197" : content?.branding.primaryColor }} className="mt-1 text-[9px] tracking-[.04em] opacity-70 max-[760px]:text-[8px] max-[390px]:hidden">
+        <small
+          style={light ? { color: "#aaa197" } : content?.branding.primaryColor ? { color: content.branding.primaryColor } : undefined}
+          className="brand-tagline mt-1 text-[9px] tracking-[.04em] opacity-70 max-[760px]:text-[8px] max-[390px]:hidden"
+        >
           {content?.branding.tagline || "Shop Smart. Live Elegant."}
         </small>
       </span>
@@ -43,25 +50,62 @@ export function BrandMark({ light = false }: { light?: boolean }) {
 
 export function SiteHeader({ onOpenCart }: { onOpenCart: () => void }) {
   const { data } = useStorefront();
+  const { preference, resolvedTheme, setPreference } = useTheme();
   const { itemCount } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
   const currentSearch = new URLSearchParams(location.search).get("search") ?? "";
   const [searchText, setSearchText] = useState(currentSearch);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const themeMenuRef = useRef<HTMLDivElement>(null);
   const store = data?.storefront;
   const freeDelivery = store?.freeDeliveryFromKes;
 
   useEffect(() => {
     setSearchText(currentSearch);
   }, [currentSearch]);
-  const mainNavClass = `flex items-center gap-[22px] whitespace-nowrap max-[1020px]:gap-[14px] max-[760px]:absolute max-[760px]:right-0 max-[760px]:top-full max-[760px]:z-10 max-[760px]:hidden max-[760px]:flex-col max-[760px]:items-stretch max-[760px]:gap-0 max-[760px]:border-b max-[760px]:border-line max-[760px]:bg-[#fffefa] max-[760px]:px-4 max-[760px]:pb-[14px] max-[760px]:pt-[6px] max-[760px]:shadow-[0_8px_15px_#24190c0d]${mobileMenuOpen ? " max-[760px]:!flex" : ""}`;
+  useEffect(() => {
+    if (!themeMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setThemeMenuOpen(false);
+    };
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (!themeMenuRef.current?.contains(event.target as Node)) {
+        setThemeMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    window.addEventListener("mousedown", closeOnOutsideClick);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("mousedown", closeOnOutsideClick);
+    };
+  }, [themeMenuOpen]);
+  const mainNavClass = `flex items-center gap-[22px] whitespace-nowrap max-[1020px]:gap-[14px] max-[760px]:absolute max-[760px]:right-0 max-[760px]:top-full max-[760px]:z-10 max-[760px]:hidden max-[760px]:flex-col max-[760px]:items-stretch max-[760px]:gap-0 max-[760px]:border-b max-[760px]:border-line max-[760px]:bg-[var(--surface-raised)] max-[760px]:px-4 max-[760px]:pb-[14px] max-[760px]:pt-[6px] max-[760px]:shadow-[0_8px_15px_rgba(var(--shadow),.18)]${mobileMenuOpen ? " max-[760px]:!flex" : ""}`;
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const query = searchText.trim();
     navigate(query ? `/shop?search=${encodeURIComponent(query)}` : "/shop");
     setMobileMenuOpen(false);
+  }
+
+  const themeOptions: Array<{
+    value: ThemePreference;
+    label: string;
+    description: string;
+    icon: typeof Sun;
+  }> = [
+    { value: "light", label: "Light", description: "Always bright", icon: Sun },
+    { value: "system", label: "System", description: resolvedTheme === "light" ? "Device · light" : "Device · dark", icon: Laptop },
+    { value: "dark", label: "Dark", description: "Low light", icon: Moon },
+    { value: "oled", label: "OLED", description: "Pure black", icon: Monitor },
+  ];
+
+  function chooseTheme(value: ThemePreference) {
+    setPreference(value);
+    setThemeMenuOpen(false);
   }
 
   return (
@@ -92,7 +136,7 @@ export function SiteHeader({ onOpenCart }: { onOpenCart: () => void }) {
           </span>
         </div>
       </div>
-      <header className="site-header [position:sticky] [top:0] [z-index:20] [border-bottom:1px_solid_#eee9e2] [background:#fffefaf2] [backdrop-filter:blur(14px)]">
+      <header className="site-header [position:sticky] [top:0] [z-index:20] [border-bottom:1px_solid_var(--border)] [backdrop-filter:blur(14px)]">
         <div className="container flex min-h-[73px] items-center justify-between gap-[25px] max-[1020px]:gap-4 max-[760px]:min-h-[66px] max-[760px]:gap-[9px] max-[390px]:gap-[5px] [width:min(1200px,_calc(100%_-_64px))] [margin-inline:auto] max-[1020px]:[width:min(100%_-_44px,_920px)] max-[760px]:[width:calc(100%_-_32px)] max-[390px]:[width:calc(100%_-_24px)]">
           <button
             type="button"
@@ -110,20 +154,20 @@ export function SiteHeader({ onOpenCart }: { onOpenCart: () => void }) {
             <NavLink className={activeNavLinkClass} to="/shop" onClick={() => setMobileMenuOpen(false)}>
               Shop
             </NavLink>
-            <Link className={navLinkClass} to="/about" onClick={() => setMobileMenuOpen(false)}>
+            <NavLink className={activeNavLinkClass} to="/about" onClick={() => setMobileMenuOpen(false)}>
               Our story
-            </Link>
-            <Link className={navLinkClass} to="/contact" onClick={() => setMobileMenuOpen(false)}>
+            </NavLink>
+            <NavLink className={activeNavLinkClass} to="/contact" onClick={() => setMobileMenuOpen(false)}>
               Contact
-            </Link>
+            </NavLink>
             {!VISIT_ONLY_MODE && (
-              <Link className={navLinkClass} to="/track-order" onClick={() => setMobileMenuOpen(false)}>
+              <NavLink className={activeNavLinkClass} to="/track-order" onClick={() => setMobileMenuOpen(false)}>
                 Track order
-              </Link>
+              </NavLink>
             )}
           </nav>
           <form
-            className="flex h-9 w-[min(245px,22vw)] overflow-hidden rounded-full border border-[#e8e1d9] bg-white transition-[border-color,box-shadow] focus-within:border-[#d3a85e] focus-within:shadow-[0_0_0_3px_#d3a85e26] max-[1020px]:w-[185px] max-[760px]:ml-auto max-[760px]:h-[33px] max-[760px]:w-[min(36vw,190px)] max-[390px]:w-[32vw]"
+            className="header-search flex h-10 w-[min(245px,22vw)] overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface-raised)] transition-[border-color,box-shadow] focus-within:border-[#d3a85e] focus-within:shadow-[0_0_0_3px_#d3a85e26] max-[1020px]:w-[185px] max-[760px]:ml-auto max-[760px]:h-[35px] max-[760px]:w-[min(36vw,190px)] max-[390px]:w-[32vw]"
             onSubmit={submitSearch}
             role="search"
           >
@@ -138,6 +182,52 @@ export function SiteHeader({ onOpenCart }: { onOpenCart: () => void }) {
               <Search size={17} />
             </button>
           </form>
+          <div className="relative shrink-0" ref={themeMenuRef}>
+            <button
+              type="button"
+              className="grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] bg-[var(--surface-raised)] text-[var(--text-secondary)] transition-[transform,border-color,background,color] hover:-translate-y-px hover:border-[#d3a85e] hover:text-[#a77728]"
+              aria-label={`Theme: ${preference}. Current theme: ${resolvedTheme}`}
+              aria-haspopup="menu"
+              aria-expanded={themeMenuOpen}
+              onClick={() => setThemeMenuOpen((open) => !open)}
+            >
+              {preference === "oled" ? <Monitor size={16} /> : preference === "dark" ? <Moon size={16} /> : preference === "light" ? <Sun size={16} /> : resolvedTheme === "dark" ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+            {themeMenuOpen && (
+              <div
+                className="theme-menu absolute right-0 top-[calc(100%+10px)] z-30 w-[210px] rounded-2xl border p-2"
+                role="menu"
+                aria-label="Choose theme"
+              >
+                <div className="px-2 pb-2 pt-1 text-[9px] font-bold uppercase tracking-[.16em] text-[var(--text-secondary)]">
+                  Appearance
+                </div>
+                {themeOptions.map((option) => {
+                  const Icon = option.icon;
+                  const selected = preference === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      role="menuitem"
+                      aria-pressed={selected}
+                      className="theme-option flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors"
+                      onClick={() => chooseTheme(option.value)}
+                    >
+                      <span className="grid h-8 w-8 place-items-center rounded-full border border-[var(--border)]">
+                        <Icon size={15} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <strong className="block text-[11px]">{option.label}</strong>
+                        <small className="block text-[9px] opacity-75">{option.description}</small>
+                      </span>
+                      {selected && <Check size={14} className="text-gold" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
           {!VISIT_ONLY_MODE && (
             <div className="flex items-center gap-[13px] max-[760px]:gap-[3px]">
               <button

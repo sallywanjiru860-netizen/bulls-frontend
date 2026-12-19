@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="group min-w-0 overflow-hidden rounded-xl border border-[#eee8e2] bg-white shadow-[0_2px_8px_#2b21100a] transition-[transform,box-shadow] duration-[220ms] hover:-translate-y-1 hover:shadow-[0_12px_30px_#38261213] focus-within:-translate-y-1 focus-within:shadow-[0_12px_30px_#38261213]">
+    <article className="product-card group min-w-0 overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--surface-raised)] shadow-[0_3px_12px_rgba(var(--shadow),.08)] transition-[transform,box-shadow,border-color] duration-[240ms] hover:-translate-y-1 hover:border-[var(--gold)] hover:shadow-[0_18px_38px_rgba(var(--shadow),.16)] focus-within:-translate-y-1 focus-within:shadow-[0_18px_38px_rgba(var(--shadow),.16)]">
       <div className="relative overflow-hidden px-[7px] pt-[7px] max-[760px]:px-[5px] max-[760px]:pt-[5px]">
         <Link
           className="block overflow-hidden rounded-lg"
@@ -34,14 +34,14 @@ export function ProductCard({ product }: { product: Product }) {
         >
           {image ? (
             <img
-              className="aspect-[1.2] w-full bg-[#f4f1ed] object-cover transition-transform duration-[400ms] group-hover:scale-[1.035]"
+              className="product-card-image aspect-[4/5] w-full bg-[var(--surface-subtle)] object-cover transition-transform duration-[500ms] group-hover:scale-[1.035]"
               src={resolveMediaUrl(image)}
               alt={product.name}
               loading="lazy"
             />
           ) : (
             <span
-              className="block aspect-[1.2] w-full bg-[linear-gradient(145deg,#f5f2ee,#eeebe6)]"
+              className="product-card-image block aspect-[4/5] w-full bg-[linear-gradient(145deg,#f5f2ee,#eeebe6)]"
               aria-hidden="true"
             />
           )}
@@ -58,31 +58,31 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </div>
       <div className="flex flex-col items-start px-[13px] pb-[14px] pt-3 max-[760px]:px-[9px] max-[760px]:pb-[10px] max-[760px]:pt-[9px]">
-        <span className="product-category [margin-bottom:4px] [color:#9a8b7b] [font-size:9px] [font-weight:600] [letter-spacing:.08em] [text-transform:uppercase]">{product.category}</span>
+        <span className="product-category [margin-bottom:6px] [color:#9a8b7b] [font-size:10px] [font-weight:700] [letter-spacing:.1em] [text-transform:uppercase]">{product.category}</span>
         <Link
-          className="line-clamp-2 min-h-9 overflow-hidden font-serif text-base font-semibold leading-[1.15] text-[#2b2723] hover:text-[#a77528] max-[760px]:min-h-[34px] max-[760px]:text-sm"
+          className="product-card-title line-clamp-2 min-h-10 overflow-hidden font-serif text-[17px] font-semibold leading-[1.2] text-[var(--text-primary)] hover:text-[#a77528] max-[760px]:min-h-[38px] max-[760px]:text-[15px]"
           to={`/products/${encodeURIComponent(product.slug)}`}
         >
           {product.name}
         </Link>
-        <div className="my-[7px] flex items-center gap-2 max-[760px]:mb-2 max-[760px]:mt-[5px]">
-          <strong className="text-[13px] text-[#30271f] max-[760px]:text-[11px]">
+        <div className="product-card-price my-[10px] flex items-center gap-2 max-[760px]:mb-2 max-[760px]:mt-[7px]">
+          <strong className="text-[15px] text-[var(--text-primary)] max-[760px]:text-[13px]">
             {formatKes(product.priceKes)}
           </strong>
           {product.compareAtPriceKes && product.compareAtPriceKes > product.priceKes && (
-            <del className="text-[10px] text-[#aaa29b]">{formatKes(product.compareAtPriceKes)}</del>
+            <del className="text-[11px] text-[#aaa29b]">{formatKes(product.compareAtPriceKes)}</del>
           )}
         </div>
         {VISIT_ONLY_MODE ? (
           <Link
-            className="button button-small inline-flex w-full items-center justify-center gap-2 max-[760px]:!min-h-[31px] max-[760px]:!px-2 max-[760px]:!text-[9px]"
+            className="button button-small inline-flex w-full items-center justify-center gap-2 !min-h-[42px] max-[760px]:!min-h-[38px] max-[760px]:!px-2 max-[760px]:!text-[10px]"
             to={`/products/${encodeURIComponent(product.slug)}`}
           >
             <MapPin size={14} /> View details
           </Link>
         ) : (
           <button
-            className={`button button-small w-full max-[760px]:!min-h-[31px] max-[760px]:!px-2 max-[760px]:!text-[9px]${added ? " !bg-[#49765d] !text-white" : ""}`}
+            className={`button button-small w-full !min-h-[42px] max-[760px]:!min-h-[38px] max-[760px]:!px-2 max-[760px]:!text-[10px]${added ? " !bg-[#49765d] !text-white" : ""}`}
             type="button"
             onClick={addProduct}
             disabled={product.stockQuantity < 1}

@@ -18,7 +18,7 @@ export function CategoryGrid({ categories }: { categories: string[] }) {
           >
             <Sparkles size={21} />
           </span>
-          <span className="category-page-card-copy [display:flex] [align-items:center] [justify-content:space-between] [gap:8px] [padding:13px] [&_strong]:[color:#342d26] [&_strong]:[font-family:var(--serif)] [&_strong]:[font-size:15px] [&_small]:[display:flex] [&_small]:[align-items:center] [&_small]:[gap:3px] [&_small]:[color:#8b7654] [&_small]:[font-size:9px] max-[760px]:[align-items:flex-start] max-[760px]:[flex-direction:column] max-[760px]:[padding:10px] max-[760px]:[&_strong]:[font-size:14px]">
+          <span className="category-page-card-copy [display:flex] [align-items:center] [justify-content:space-between] [gap:8px] [padding:13px] [&_strong]:[color:#342d26] [&_strong]:[font-family:var(--serif)] [&_strong]:[font-size:17px] [&_small]:[display:flex] [&_small]:[align-items:center] [&_small]:[gap:3px] [&_small]:[color:#8b7654] [&_small]:[font-size:11px] max-[760px]:[align-items:flex-start] max-[760px]:[flex-direction:column] max-[760px]:[padding:10px] max-[760px]:[&_strong]:[font-size:16px]">
             <strong>{category}</strong>
             <small>Explore this category <ArrowUpRight size={13} /></small>
           </span>

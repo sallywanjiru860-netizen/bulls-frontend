@@ -112,8 +112,8 @@ export function HomePage({ shopMode = false }: { shopMode?: boolean }) {
       )}
       {!shopMode && <CategoryRail categories={categories} products={products} />}
       {!shopMode && (
-        <section className="container mx-auto pt-[47px] max-[760px]:pt-[39px] [width:min(1200px,_calc(100%_-_64px))] [margin-inline:auto] max-[1020px]:[width:min(100%_-_44px,_920px)] max-[760px]:[width:calc(100%_-_32px)] max-[390px]:[width:calc(100%_-_24px)]">
-          <div className="section-heading section-heading-row [margin-bottom:22px] [&_h2]:[margin:5px_0_0] [&_h2]:[font-family:var(--serif)] [&_h2]:[font-size:29px] [&_h2]:[font-weight:600] [&_h2]:[letter-spacing:-.04em] [display:flex] [align-items:flex-end] [justify-content:space-between] [&_h2]:[font-size:31px] max-[760px]:[align-items:flex-end] max-[760px]:[&_h2]:[font-size:25px] max-[760px]:[&.eyebrow]:[font-size:8px] max-[760px]:[&.subtle-link]:[max-width:110px] max-[760px]:[&.subtle-link]:[gap:4px] max-[760px]:[&.subtle-link]:[font-size:9px] max-[760px]:[&.subtle-link]:[text-align:right]">
+        <section className="home-featured-section container mx-auto pt-[58px] pb-[66px] max-[760px]:pt-[42px] max-[760px]:pb-[48px] [width:min(1200px,_calc(100%_-_64px))] [margin-inline:auto] max-[1020px]:[width:min(100%_-_44px,_920px)] max-[760px]:[width:calc(100%_-_32px)] max-[390px]:[width:calc(100%_-_24px)]">
+          <div className="section-heading section-heading-row [margin-bottom:25px] [&_h2]:[margin:5px_0_0] [&_h2]:[font-family:var(--serif)] [&_h2]:[font-size:29px] [&_h2]:[font-weight:600] [&_h2]:[letter-spacing:-.04em] [display:flex] [align-items:flex-end] [justify-content:space-between] [&_h2]:[font-size:31px] max-[760px]:[align-items:flex-end] max-[760px]:[&_h2]:[font-size:25px] max-[760px]:[&.eyebrow]:[font-size:8px] max-[760px]:[&.subtle-link]:[max-width:110px] max-[760px]:[&.subtle-link]:[gap:4px] max-[760px]:[&.subtle-link]:[font-size:9px] max-[760px]:[&.subtle-link]:[text-align:right]">
             <div>
               <span className="eyebrow [color:#a77728] [font-size:10px] [font-weight:700] [letter-spacing:.16em] [line-height:1.5]">{content?.featuredEyebrow || "A FEW GOOD FINDS"}</span>
                   <h2>{content?.featuredTitle || "Featured pieces"}</h2>
@@ -166,7 +166,7 @@ export function HomePage({ shopMode = false }: { shopMode?: boolean }) {
       {!shopMode && (
         <>
           <StoryBanner />
-          <section className="container grid grid-cols-[1.3fr_repeat(3,1fr)] gap-6 py-[51px] max-[1020px]:grid-cols-4 max-[1020px]:gap-[17px] max-[760px]:grid-cols-2 max-[760px]:gap-x-4 max-[760px]:gap-y-[23px] max-[760px]:py-9 [width:min(1200px,_calc(100%_-_64px))] [margin-inline:auto] max-[1020px]:[width:min(100%_-_44px,_920px)] max-[760px]:[width:calc(100%_-_32px)] max-[390px]:[width:calc(100%_-_24px)]">
+          <section className="home-benefits-section container grid grid-cols-[1.3fr_repeat(3,1fr)] gap-5 py-[52px] max-[1020px]:grid-cols-4 max-[1020px]:gap-[14px] max-[760px]:grid-cols-2 max-[760px]:gap-x-3 max-[760px]:gap-y-3 max-[760px]:py-9 [width:min(1200px,_calc(100%_-_64px))] [margin-inline:auto] max-[1020px]:[width:min(100%_-_44px,_920px)] max-[760px]:[width:calc(100%_-_32px)] max-[390px]:[width:calc(100%_-_24px)]">
             <div className="max-[760px]:col-span-full">
               <span className="eyebrow [color:#a77728] [font-size:10px] [font-weight:700] [letter-spacing:.16em] [line-height:1.5]">{content?.differenceEyebrow || "THE BOUTIQUE DIFFERENCE"}</span>
               <h2 className="mt-2 max-w-[250px] font-serif text-[27px] leading-[1.15] tracking-[-.04em] max-[1020px]:text-[23px] max-[760px]:max-w-[330px] max-[760px]:text-[26px]">
@@ -174,8 +174,8 @@ export function HomePage({ shopMode = false }: { shopMode?: boolean }) {
               </h2>
             </div>
             {differenceItems.map((item, index) => (
-              <div className="flex flex-col items-start" key={item.heading}>
-                <span className="mb-[11px] grid h-[37px] w-[37px] place-items-center rounded-full bg-[#f7ecd9] text-[#8d6326]">
+              <div className="home-benefit-card flex flex-col items-start" key={item.heading}>
+                <span className="home-benefit-icon mb-[11px] grid h-[40px] w-[40px] place-items-center rounded-full bg-[#f7ecd9] text-[#8d6326]">
                   {index === 0 ? <Sparkles size={19} /> : index === 1 ? <ShieldCheckIcon /> : <Truck size={19} />}
                 </span>
                 <strong className="mb-[5px] font-serif text-[15px]">{item.heading}</strong>
@@ -183,7 +183,7 @@ export function HomePage({ shopMode = false }: { shopMode?: boolean }) {
               </div>
             ))}
           </section>
-          <section className="container mb-12 flex min-h-36 items-center justify-between gap-5 rounded-[14px] border border-line bg-[#faf6f0] px-[35px] py-[25px] max-[760px]:mb-[35px] max-[760px]:min-h-[176px] max-[760px]:flex-col max-[760px]:items-start max-[760px]:justify-center max-[760px]:gap-[17px] max-[760px]:p-[22px] [width:min(1200px,_calc(100%_-_64px))] [margin-inline:auto] max-[1020px]:[width:min(100%_-_44px,_920px)] max-[760px]:[width:calc(100%_-_32px)] max-[390px]:[width:calc(100%_-_24px)]">
+          <section className="home-closing-cta container mb-12 flex min-h-36 items-center justify-between gap-5 rounded-[20px] border border-line bg-[#faf6f0] px-[38px] py-[31px] max-[760px]:mb-[35px] max-[760px]:min-h-[176px] max-[760px]:flex-col max-[760px]:items-start max-[760px]:justify-center max-[760px]:gap-[17px] max-[760px]:p-[22px] [width:min(1200px,_calc(100%_-_64px))] [margin-inline:auto] max-[1020px]:[width:min(100%_-_44px,_920px)] max-[760px]:[width:calc(100%_-_32px)] max-[390px]:[width:calc(100%_-_24px)]">
             <div>
               <span className="eyebrow [color:#a77728] [font-size:10px] [font-weight:700] [letter-spacing:.16em] [line-height:1.5]">{content?.closingEyebrow || "YOUR NEXT FAVOURITE IS HERE"}</span>
               <h2 className="mb-0 mt-[6px] font-serif text-[27px] tracking-[-.03em] max-[760px]:text-[25px]">

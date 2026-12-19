@@ -26,7 +26,7 @@ export function CartPage() {
         </div>
       ) : (
         <div className="grid items-start gap-[18px] [grid-template-columns:minmax(0,1.25fr)_minmax(260px,.75fr)] max-[1020px]:gap-3 max-[1020px]:[grid-template-columns:minmax(0,1fr)_260px] max-[760px]:grid-cols-1">
-          <div className="overflow-hidden rounded-xl border border-line bg-white">
+          <div className="overflow-hidden rounded-xl border border-line bg-[var(--surface-raised)]">
             {lines.map(({ product, quantity }) => {
               const productId = getProductId(product);
               return (
@@ -77,7 +77,7 @@ export function CartPage() {
               );
             })}
           </div>
-          <aside className="sticky top-24 grid gap-[13px] rounded-xl border border-line bg-white p-5 max-[760px]:static">
+          <aside className="sticky top-24 grid gap-[13px] rounded-xl border border-line bg-[var(--surface-raised)] p-5 max-[760px]:static">
             <span className="eyebrow [color:#a77728] [font-size:10px] [font-weight:700] [letter-spacing:.16em] [line-height:1.5]">ORDER SUMMARY</span>
             <h2 className="-mb-[2px] -mt-2 font-serif text-[23px]">Almost yours</h2>
             <div className="summary-row [display:flex] [align-items:center] [justify-content:space-between] [gap:12px] [color:#6f665d] [font-size:12px] [&_strong]:[color:#28231f] [&_strong]:[font-size:13px]">

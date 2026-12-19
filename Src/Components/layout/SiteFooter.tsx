@@ -6,9 +6,11 @@ import { useStorefront } from "../../Context/StorefrontContext";
 import { resolveMediaUrl } from "../../Api/storefront";
 import { BrandMark } from "./SiteHeader";
 import { VISIT_ONLY_MODE } from "../../Utils/storefrontMode";
+import { useTheme, type ThemePreference } from "../../Context/ThemeContext";
 
 export function SiteFooter() {
   const { data } = useStorefront();
+  const { preference, setPreference } = useTheme();
   const store = data?.storefront;
   const content = data?.siteContent;
   const backgroundImages = useMemo(() => {
@@ -72,7 +74,7 @@ export function SiteFooter() {
   }, [activeIndex, backgroundImages, backgroundImagesKey]);
 
   return (
-    <footer className="relative isolate overflow-hidden bg-[#191714] text-[#eee8df]" id="contact">
+    <footer className="site-footer relative isolate overflow-hidden bg-[#191714] text-[#eee8df]" id="contact">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <img
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[2500ms] ease-in-out motion-reduce:transition-none ${
@@ -135,7 +137,28 @@ export function SiteFooter() {
       <div className="relative z-[1] border-t border-[#39352f]">
         <div className="container flex min-h-[37px] items-center justify-between gap-5 text-[9px] text-[#a69d92] max-[760px]:min-h-[43px] max-[760px]:flex-col max-[760px]:items-start max-[760px]:justify-center max-[760px]:gap-1 max-[760px]:py-2 max-[760px]:text-[8px] [width:min(1200px,_calc(100%_-_64px))] [margin-inline:auto] max-[1020px]:[width:min(100%_-_44px,_920px)] max-[760px]:[width:calc(100%_-_32px)] max-[390px]:[width:calc(100%_-_24px)]">
           <span>© {new Date().getFullYear()} {store?.name || "Boutique"}. All rights reserved.</span>
-          <span>{VISIT_ONLY_MODE ? "See you at the boutique." : content?.footer.closingText || "Thoughtful style, made easy."}</span>
+          <div className="flex items-center gap-1" aria-label="Theme preferences">
+            {([
+              ["light", "Light"],
+              ["system", "System"],
+              ["dark", "Dark"],
+              ["oled", "OLED"],
+            ] as const).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                className={`rounded-full border px-2 py-1 text-[8px] font-bold transition-colors ${
+                  preference === value
+                    ? "border-gold-bright text-gold-bright"
+                    : "border-[#57514a] text-[#aaa197] hover:border-gold-bright hover:text-gold-bright"
+                }`}
+                aria-pressed={preference === value}
+                onClick={() => setPreference(value as ThemePreference)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

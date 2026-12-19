@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { getProductBySlug, getProducts } from "../Api/products";
 import { ProductDetails } from "../Components/sections/ProductDetails";
+import { PageHero } from "../Components/sections/PageHero";
 import { ProductResults } from "../Components/sections/ProductResults";
 import { useCart } from "../Context/CartContext";
 import type { Product } from "../Types/Types";
@@ -101,6 +102,15 @@ export function ProductPage() {
 
   return (
     <>
+      <PageHero
+        eyebrow={selectedProduct.category}
+        title={selectedProduct.name}
+        intro={selectedProduct.description}
+        cta={{
+          label: "Browse this category",
+          to: `/shop?category=${encodeURIComponent(selectedProduct.category)}`,
+        }}
+      />
       <ProductDetails
         product={selectedProduct}
         quantity={quantity}

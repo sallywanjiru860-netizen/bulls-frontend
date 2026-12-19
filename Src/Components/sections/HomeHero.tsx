@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { ArrowRight, ArrowUpRight, MapPin, Sparkles, Truck } from "lucide-react";
 import { Link } from "react-router-dom";
 import boutiqueHeroBackground from "../../Assets/boutique-hero-background.svg";
@@ -7,6 +7,7 @@ import type { Product } from "../../Types/Types";
 import { formatKes } from "../../Utils/formatKes";
 import { resolveMediaUrl } from "../../Api/storefront";
 import { VISIT_ONLY_MODE } from "../../Utils/storefrontMode";
+import { useHeroSlideshow } from "../../Hooks/useHeroSlideshow";
 
 export function HomeHero({ featuredProduct }: { featuredProduct?: Product }) {
   const { data } = useStorefront();
@@ -23,64 +24,13 @@ export function HomeHero({ featuredProduct }: { featuredProduct?: Product }) {
           ? [resolveMediaUrl(featuredProduct.images[0])]
           : [boutiqueHeroBackground];
   }, [data?.siteContent.images.hero, data?.siteContent.images.heroImages, featuredProduct?.images]);
-  const backgroundImagesKey = backgroundImages.join("\n");
-  const [slide, setSlide] = useState<{
-    index: number;
-    incomingIndex: number | null;
-    transitioning: boolean;
-  }>({
-    index: 0,
-    incomingIndex: null,
-    transitioning: false,
-  });
-  const activeIndex = slide.index % backgroundImages.length;
-
-  useEffect(() => {
-    setSlide({ index: 0, incomingIndex: null, transitioning: false });
-  }, [backgroundImagesKey]);
-
-  useEffect(() => {
-    if (backgroundImages.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    let active = true;
-    let transitionFrame = 0;
-    let transitionEnd = 0;
-    const timer = window.setTimeout(() => {
-      const nextIndex = (activeIndex + 1) % backgroundImages.length;
-      const nextImage = new Image();
-      const startTransition = () => {
-        if (!active) return;
-        setSlide({ index: activeIndex, incomingIndex: nextIndex, transitioning: false });
-        transitionFrame = window.requestAnimationFrame(() => {
-          if (!active) return;
-          setSlide({ index: activeIndex, incomingIndex: nextIndex, transitioning: true });
-        });
-        transitionEnd = window.setTimeout(() => {
-          if (active) {
-            setSlide({ index: nextIndex, incomingIndex: null, transitioning: false });
-          }
-        }, 2500);
-      };
-      nextImage.onload = startTransition;
-      nextImage.onerror = startTransition;
-      nextImage.src = backgroundImages[nextIndex];
-    }, 6000);
-
-    return () => {
-      active = false;
-      window.clearTimeout(timer);
-      window.cancelAnimationFrame(transitionFrame);
-      window.clearTimeout(transitionEnd);
-    };
-  }, [activeIndex, backgroundImages, backgroundImagesKey]);
+  const { activeIndex, incomingIndex, transitioning } = useHeroSlideshow(backgroundImages);
 
   return (
-    <section className="relative isolate min-h-[620px] overflow-hidden bg-[#211d19] text-white max-[1020px]:min-h-[570px] max-[760px]:min-h-0">
+    <section className="HomeHero relative isolate min-h-[620px] overflow-hidden bg-[#211d19] text-white max-[1020px]:min-h-[570px] max-[760px]:min-h-0">
       <img
         className={`absolute inset-0 h-full w-full object-cover object-[center_43%] transition-opacity duration-[2500ms] ease-in-out motion-reduce:transition-none ${
-          slide.transitioning ? "opacity-0" : "opacity-100"
+          transitioning ? "opacity-0" : "opacity-100"
         }`}
         src={backgroundImages[activeIndex]}
         alt=""
@@ -88,18 +38,19 @@ export function HomeHero({ featuredProduct }: { featuredProduct?: Product }) {
         fetchPriority="high"
         decoding="async"
       />
-      {slide.incomingIndex !== null && (
+      {incomingIndex !== null && (
         <img
           className={`absolute inset-0 z-[1] h-full w-full object-cover object-[center_43%] transition-opacity duration-[2500ms] ease-in-out motion-reduce:transition-none ${
-            slide.transitioning ? "opacity-100" : "opacity-0"
+            transitioning ? "opacity-100" : "opacity-0"
           }`}
-          src={backgroundImages[slide.incomingIndex]}
+          src={backgroundImages[incomingIndex]}
           alt=""
           aria-hidden="true"
           decoding="async"
         />
       )}
-      <div className="relative z-[1] mx-auto grid min-h-[620px] max-w-[1440px] grid-cols-[minmax(0,1.1fr)_minmax(250px,.75fr)] items-center gap-8 px-[clamp(24px,8vw,128px)] py-[70px] max-[1020px]:min-h-[570px] max-[1020px]:grid-cols-[minmax(0,1fr)_minmax(230px,.75fr)] max-[1020px]:gap-5 max-[1020px]:px-[clamp(28px,5vw,62px)] max-[760px]:min-h-0 max-[760px]:grid-cols-1 max-[760px]:gap-8 max-[760px]:px-6 max-[760px]:pb-9 max-[760px]:pt-[78px]">
+      <div className="home-hero-shade absolute inset-0 z-[1]" aria-hidden="true" />
+      <div className="relative z-[2] mx-auto grid min-h-[620px] max-w-[1440px] grid-cols-[minmax(0,1.1fr)_minmax(250px,.75fr)] items-center gap-8 px-[clamp(24px,8vw,128px)] py-[70px] max-[1020px]:min-h-[570px] max-[1020px]:grid-cols-[minmax(0,1fr)_minmax(230px,.75fr)] max-[1020px]:gap-5 max-[1020px]:px-[clamp(28px,5vw,62px)] max-[760px]:min-h-0 max-[760px]:grid-cols-1 max-[760px]:gap-8 max-[760px]:px-6 max-[760px]:pb-9 max-[760px]:pt-[78px]">
         <div className="max-w-[620px]">
           <span className="mb-[21px] inline-flex items-center gap-[10px] text-[10px] font-bold uppercase tracking-[.18em] text-[#f0b64d] max-[760px]:mb-[15px]">
             <span className="h-px w-8 bg-[#f0b64d]" />

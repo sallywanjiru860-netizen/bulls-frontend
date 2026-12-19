@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { ChevronDown, Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useStorefront } from "../../Context/StorefrontContext";
-import { resolveMediaUrl } from "../../Api/storefront";
+import { PageHero } from "./PageHero";
 
 const sortOptions = [
   { value: "newest", label: "Newest first" },
@@ -96,60 +96,19 @@ export function CollectionExperience({
 
   return (
     <>
-      <section className="relative isolate w-full overflow-hidden border-b border-line bg-[linear-gradient(125deg,#fffdfa_0%,#f8f5f0_66%,#f8ebd3_150%)]">
-        {shopHeroImage && (
-          <>
-            <img
-              src={resolveMediaUrl(shopHeroImage)}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#fffdfa]/75 via-[#fffdfa]/35 to-[#f8ebd3]/10"
-            />
-          </>
-        )}
-        {!shopHeroImage && (
-          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 -z-10 size-[420px] rounded-full border border-gold/20 bg-[radial-gradient(circle_at_35%_35%,#fffdfa_0%,#f8ebd3_60%,transparent_72%)] max-[760px]:size-[250px]" />
-        )}
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-[-135px] right-[22%] -z-10 size-[230px] rounded-full border border-gold/15 max-[760px]:hidden" />
-        <div className="relative mx-auto w-[min(1200px,_calc(100%_-_64px))] py-9 max-[1020px]:w-[min(100%_-_44px,_920px)] max-[760px]:w-[calc(100%_-_32px)] max-[390px]:w-[calc(100%_-_24px)] max-[760px]:py-6">
-          <nav className="mb-7 flex items-center gap-2 text-[11px] text-muted max-[760px]:mb-5" aria-label="Breadcrumb">
-            <Link className="transition-colors hover:text-ink" to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page" className="font-semibold text-ink">Shop</span>
-          </nav>
-          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_250px]">
-            <div className="min-w-0">
-              <span className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-white/75 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.17em] text-ink">
-                <Sparkles size={13} className="text-gold" />
-                {content?.shopEyebrow || "A THOUGHTFUL EDIT"}
-              </span>
-              <h1 className="mb-2 mt-4 font-serif text-[clamp(34px,5vw,54px)] leading-[1.05] tracking-[-.05em] text-ink">
-                {title}
-              </h1>
-              <p className="mb-0 max-w-[570px] text-[13px] leading-[1.7] text-muted">
-                {description}
-              </p>
-            </div>
-            <div className="relative hidden min-h-[175px] items-center justify-center md:flex" aria-hidden="true">
-              <div className="absolute size-[166px] rotate-[-9deg] rounded-[36px] border border-white/80 bg-white/45 shadow-[0_14px_35px_#4b351513]" />
-              <div className="relative grid size-[138px] place-items-center rounded-full border border-gold/25 bg-cream shadow-[0_10px_28px_#4b35151a]">
-                <div className="grid size-[92px] place-items-center rounded-full bg-gold-pale text-gold">
-                  <Sparkles size={38} strokeWidth={1.2} />
-                </div>
-                <span className="absolute -bottom-2 rounded-full border border-line bg-white px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.14em] text-ink shadow-sm">
-                  The boutique edit
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={content?.shopEyebrow || "A THOUGHTFUL EDIT"}
+        title={title}
+        intro={description}
+        backgroundImage={shopHeroImage}
+      />
+      <nav className="mx-auto flex w-[min(1200px,_calc(100%_-_64px))] items-center gap-2 pt-5 text-[11px] text-muted max-[1020px]:w-[min(100%_-_44px,_920px)] max-[760px]:w-[calc(100%_-_32px)] max-[390px]:w-[calc(100%_-_24px)]" aria-label="Breadcrumb">
+        <Link className="transition-colors hover:text-ink" to="/">Home</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" className="font-semibold text-ink">Shop</span>
+      </nav>
 
-      <section className="mx-auto mt-7 w-[min(1200px,_calc(100%_-_64px))] rounded-[20px] border border-line bg-white px-5 pb-5 pt-4 shadow-[0_5px_20px_#2b211008] max-[1020px]:w-[min(100%_-_44px,_920px)] max-[760px]:mt-5 max-[760px]:w-[calc(100%_-_32px)] max-[390px]:w-[calc(100%_-_24px)] max-[760px]:px-4 max-[760px]:pb-4 max-[760px]:pt-3" aria-label="Collection filters">
+      <section className="collection-filter-panel mx-auto mt-7 w-[min(1200px,_calc(100%_-_64px))] rounded-[20px] border border-line bg-[var(--surface-raised)] px-5 pb-5 pt-4 shadow-[0_5px_20px_rgba(var(--shadow),.06)] max-[1020px]:w-[min(100%_-_44px,_920px)] max-[760px]:mt-5 max-[760px]:w-[calc(100%_-_32px)] max-[390px]:w-[calc(100%_-_24px)] max-[760px]:px-4 max-[760px]:pb-4 max-[760px]:pt-3" aria-label="Collection filters">
         <div className="flex items-end justify-between gap-5 max-[760px]:flex-col max-[760px]:items-stretch max-[760px]:gap-4">
           <form className="min-w-0 flex-1" onSubmit={submitSearch} role="search" aria-label="Search the collection">
             <label htmlFor="collection-search" className="mb-2 block text-[10px] font-bold uppercase tracking-[.13em] text-muted">
@@ -203,7 +162,7 @@ export function CollectionExperience({
           <nav className="flex gap-2 overflow-x-auto pb-1" aria-label="Filter by category">
             <Link
               aria-current={!category ? "page" : undefined}
-              className={`shrink-0 rounded-full border px-4 py-2 text-[10px] font-semibold transition-colors ${!category ? "border-ink bg-ink text-white" : "border-line bg-cream text-ink hover:border-gold hover:bg-gold-pale"}`}
+              className={`collection-filter-chip shrink-0 rounded-full border px-4 py-2 text-[10px] font-semibold transition-colors ${!category ? "is-active border-ink bg-ink text-white" : "border-line bg-cream text-ink hover:border-gold hover:bg-gold-pale"}`}
               to={categoryUrl("")}
               onClick={onFiltersChanged}
             >
@@ -212,7 +171,7 @@ export function CollectionExperience({
             {categories.map((item) => (
               <Link
                 aria-current={category === item ? "page" : undefined}
-                className={`shrink-0 rounded-full border px-4 py-2 text-[10px] font-semibold transition-colors ${category === item ? "border-ink bg-ink text-white" : "border-line bg-cream text-ink hover:border-gold hover:bg-gold-pale"}`}
+                className={`collection-filter-chip shrink-0 rounded-full border px-4 py-2 text-[10px] font-semibold transition-colors ${category === item ? "is-active border-ink bg-ink text-white" : "border-line bg-cream text-ink hover:border-gold hover:bg-gold-pale"}`}
                 to={categoryUrl(item)}
                 onClick={onFiltersChanged}
                 key={item}
